@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Kavs! ✨</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+:root {
+  --lavender: #b39cd0; /* Soft Lavender */
+  --silver-mist: #e0e0e0; /* Elegant Silver */
+  --bg-dark: #1f1f2e; /* Deep Violet-Blue */
+}
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+.star {
+  position: fixed; width: 2px; height: 2px;
+  background: var(--silver-mist); border-radius: 50%;
+  opacity: 0.3; pointer-events: none;
+}
+
+.screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10; padding: 20px; text-align: center;
+}
+.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
+
+h2.frame-heading {
+  color: var(--silver-mist); margin-bottom: 30px; font-weight: 300;
+  letter-spacing: 1px; max-width: 80%; text-shadow: 0 0 5px rgba(179,156,208,0.5);
+}
+
+/* --- STAGE 1: TIMER --- */
+.timer-box {
+  width: 180px; height: 180px; background: rgba(255, 255, 255, 0.03);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative; border: 1px solid rgba(179,156,208,0.3);
+}
+svg { transform: rotate(-90deg); }
+#progress-bar { 
+  stroke: var(--lavender); stroke-width: 6; 
+  stroke-dasharray: 502; stroke-dashoffset: 502; 
+  transition: 2.5s linear; 
+  filter: drop-shadow(0 0 10px var(--lavender));
+}
+.timer-box span { position: absolute; color: white; font-weight: bold; letter-spacing: 2px; }
+
+/* --- STAGE 2: KAVS CARDS --- */
+.search-container { position: relative; width: 350px; height: 350px; display: flex; justify-content: center; align-items: center; }
+.gift-img { 
+    width: 170px; border-radius: 25px; 
+    box-shadow: 0 0 30px var(--lavender); 
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.1);
+}
+
+.wish-card {
+  position: absolute; width: 280px; height: 150px;
+  background: rgba(40, 40, 60, 0.85); backdrop-filter: blur(15px);
+  border: 1px solid rgba(179, 156, 208, 0.3); border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: #fff; cursor: pointer; transition: 0.5s;
+}
+.wish-card:hover { border-color: var(--silver-mist); box-shadow: 0 0 25px var(--lavender); }
+.wish-card.exit { transform: scale(0); opacity: 0; }
+
+/* --- STAGE 3: PHOTO STACK --- */
+.stack { position: relative; width: 300px; height: 420px; }
+.img-card {
+  position: absolute; inset: 0; background: #000;
+  border-radius: 15px; padding: 10px; border: 1px solid #333;
+  cursor: pointer; transition: 0.6s ease;
+}
+.img-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.img-card.swipe { transform: translate(150%, -20%) rotate(20deg); opacity: 0; pointer-events: none; }
+
+/* --- TRANSITION --- */
+#transition-line { display: none; z-index: 100; }
+#transition-line h2 { color: var(--lavender); font-size: 1.8rem; font-style: italic; }
+
+/* --- STAGE 4: FINAL (ELEGANT GLOW) --- */
+#final { background: var(--bg-dark); display: none; }
+
+@keyframes elegantGlow {
+  from { text-shadow: 0 0 10px var(--lavender), 0 0 20px var(--lavender); }
+  to { text-shadow: 0 0 20px var(--lavender), 0 0 40px var(--silver-mist), 0 0 60px #8a2be2; }
+}
+
+.letter h1 { 
+  font-size: 3rem; 
+  color: var(--lavender); 
+  animation: elegantGlow 2s ease-in-out infinite alternate;
+}
+.letter p { 
+  color: #d8bfd8; 
+  font-size: 1.2rem; 
+  max-width: 500px; 
+  margin-top: 20px;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div id="stage1" class="screen">
+  <h2 class="frame-heading">Kavs Gadu A special message before 2026 begins... Tap to start! ✨</h2>
+  <div class="timer-box" onclick="runTimer()">
+    <svg width="180" height="180"><circle cx="90" cy="90" r="80" stroke="#33334d" fill="none"/><circle id="progress-bar" cx="90" cy="90" r="80" fill="none"/></svg>
+    <span id="btnText">BEGIN</span>
+  </div>
+</div>
+
+<div id="stage2" class="screen hidden">
+  <h2 class="frame-heading">My wishes for our crazy friendship in 2026... Swipe them away! 😂</h2>
+  <div class="search-container">
+    <img src="gift.webp" class="gift-img" id="mainGift" onclick="openGift()">
+    <div class="wish" style="top: -10%; left: 10%;">🤣 Endless Laughter</div>
+    <div class="wish" style="top: 15%; left: 5%;">👯‍♀️ Crazy Adventures</div>
+    <div class="wish" style="top: 70%; left: 5%;">💖 Unbreakable Bond</div>
+    <div class="wish" style="top: 45%; left: 15%;">✨ Always There</div>
+  </div>
+</div>
+
+<div id="stage3" class="screen hidden">
+  <h2 class="frame-heading">Our Favorite Moments, The Calm & The Crazy</h2>
+  <div class="stack">
+    <div id="pic3" class="img-card" style="transform: rotate(-8deg); z-index: 1; display: none;"><img src="pic3.jpeg"></div>
+    <div id="pic2" class="img-card" style="transform: rotate(6deg); z-index: 2;"><img src="pic2.jpeg"></div>
+    <div id="pic1" class="img-card" style="transform: rotate(-3deg); z-index: 3;"><img src="pic1.jpeg"></div>
+  </div>
+</div>
+
+<div id="transition-line" class="screen">
+  <h2>"I'm going to miss you like crazy next year, Kavs."</h2>
+</div>
+
+<div id="final" class="screen">
+  <div class="letter">
+    <h1>HAPPY 2026, KAVS! 💜</h1>
+    <p>Every moment with you is a treasure, from our calm talks to our wildest adventures. This year might keep us apart physically, but our bond is stronger than any distance. thank you for being the most amazing friend I could ever ask for. You make every day brighter just by being you.</p>
+    <br>
+    <h1>Thinking of You Always! 🥺</h1>
+    <p style="font-weight: bold; font-size: 1.6rem; color: var(--lavender); margin-top: 30px;">Forever My Crazy Bestie ❤️</p>
+  </div>
+</div>
+
+<script>
+for (let i = 0; i < 60; i++) {
+  let star = document.createElement('div');
+  star.className = 'star';
+  star.style.top = Math.random() * 100 + 'vh';
+  star.style.left = Math.random() * 100 + 'vw';
+  document.body.appendChild(star);
+}
+
+function bigSplash() {
+  confetti({
+    particleCount: 200,
+    spread: 100,
+    startVelocity: 50,
+    origin: { y: 0.6 },
+    colors: ['#b39cd0', '#e0e0e0', '#8a2be2', '#ffffff'],
+    gravity: 0.8,
+    ticks: 300
+  });
+}
+
+function runTimer() {
+  document.getElementById('progress-bar').style.strokeDashoffset = 0;
+  setTimeout(() => {
+    document.getElementById('stage1').classList.add('hidden');
+    document.getElementById('stage2').classList.remove('hidden');
+  }, 2600);
+}
+
+let wishesRemoved = 0;
+const wishesArr = document.querySelectorAll('.wish');
+wishesArr.forEach((w, i) => {
+  w.className = 'wish-card';
+  w.style.zIndex = 50 - i;
+  w.onclick = (e) => { e.stopPropagation(); w.classList.add('exit'); wishesRemoved++; };
+});
+
+function openGift() {
+  if (wishesRemoved < wishesArr.length) return alert("Clear the wishes first, Kavs! ✨");
+  bigSplash();
+  setTimeout(() => {
+    document.getElementById('stage2').classList.add('hidden');
+    document.getElementById('stage3').classList.remove('hidden');
+  }, 600);
+}
+
+let photosSwiped = 0;
+const cards = [document.getElementById('pic1'), document.getElementById('pic2'), document.getElementById('pic3')];
+
+cards.forEach((card) => {
+  card.onclick = () => {
+    card.classList.add('swipe');
+    photosSwiped++;
+
+    if (photosSwiped === 2) {
+      setTimeout(() => {
+        document.getElementById('stage3').classList.add('hidden');
+        document.getElementById('transition-line').style.display = 'flex';
+        setTimeout(() => {
+          document.getElementById('transition-line').style.display = 'none';
+          document.getElementById('pic3').style.display = 'block';
+          document.getElementById('stage3').classList.remove('hidden');
+        }, 2500);
+      }, 600);
+    }
+
+    if (photosSwiped === 3) {
+      setTimeout(() => {
+        document.getElementById('stage3').classList.add('hidden');
+        bigSplash(); 
+        document.getElementById('final').style.display = 'flex';
+      }, 700);
+    }
+  };
+});
+</script>
+</body>
+</html>
