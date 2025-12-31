@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy New Year Kavs! ✨</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
@@ -16,7 +18,7 @@
 
 html, body {
   margin: 0; padding: 0; height: 100%;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   overflow: hidden;
   background: var(--bg-dark);
 }
@@ -37,7 +39,8 @@ html, body {
 .hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
 
 h2.frame-heading {
-  color: var(--silver-mist); margin-bottom: 30px; font-weight: 300;
+  font-family: 'Pacifico', cursive;
+  color: var(--silver-mist); margin-bottom: 30px; font-weight: 400;
   letter-spacing: 1px; max-width: 80%; text-shadow: 0 0 5px rgba(179,156,208,0.5);
 }
 
@@ -50,11 +53,12 @@ h2.frame-heading {
 svg { transform: rotate(-90deg); }
 #progress-bar { 
   stroke: var(--lavender); stroke-width: 6; 
-  stroke-dasharray: 502; stroke-dashoffset: 502; 
+  stroke-dasharray: 502; 
+  stroke-dashoffset: 502; 
   transition: 2.5s linear; 
   filter: drop-shadow(0 0 10px var(--lavender));
 }
-.timer-box span { position: absolute; color: white; font-weight: bold; letter-spacing: 2px; }
+.timer-box span { position: absolute; color: white; font-weight: bold; letter-spacing: 2px; font-size: 0.9rem; }
 
 /* --- STAGE 2: KAVS CARDS --- */
 .search-container { position: relative; width: 350px; height: 350px; display: flex; justify-content: center; align-items: center; }
@@ -70,6 +74,8 @@ svg { transform: rotate(-90deg); }
   border: 1px solid rgba(179, 156, 208, 0.3); border-radius: 20px;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.3rem; color: #fff; cursor: pointer; transition: 0.5s;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
 }
 .wish-card:hover { border-color: var(--silver-mist); box-shadow: 0 0 25px var(--lavender); }
 .wish-card.exit { transform: scale(0); opacity: 0; }
@@ -86,7 +92,7 @@ svg { transform: rotate(-90deg); }
 
 /* --- TRANSITION --- */
 #transition-line { display: none; z-index: 100; }
-#transition-line h2 { color: var(--lavender); font-size: 1.8rem; font-style: italic; }
+#transition-line h2 { font-family: 'Pacifico', cursive; color: var(--lavender); font-size: 1.8rem; font-style: normal; }
 
 /* --- STAGE 4: FINAL (ELEGANT GLOW) --- */
 #final { background: var(--bg-dark); display: none; }
@@ -97,23 +103,26 @@ svg { transform: rotate(-90deg); }
 }
 
 .letter h1 { 
-  font-size: 3rem; 
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5rem; 
   color: var(--lavender); 
   animation: elegantGlow 2s ease-in-out infinite alternate;
 }
 .letter p { 
+  font-family: 'Quicksand', sans-serif;
   color: #d8bfd8; 
-  font-size: 1.2rem; 
+  font-size: 1.1rem; 
   max-width: 500px; 
   margin-top: 20px;
-  line-height: 1.6;
+  line-height: 1.7;
+  font-weight: 500;
 }
 </style>
 </head>
 <body>
 
 <div id="stage1" class="screen">
-  <h2 class="frame-heading">Kavs Gadu A special message before 2026 begins... Tap to start! ✨</h2>
+  <h2 class="frame-heading">Kavs Gadu, A special message before 2026 begins... <br>Tap to start! ✨</h2>
   <div class="timer-box" onclick="runTimer()">
     <svg width="180" height="180"><circle cx="90" cy="90" r="80" stroke="#33334d" fill="none"/><circle id="progress-bar" cx="90" cy="90" r="80" fill="none"/></svg>
     <span id="btnText">BEGIN</span>
@@ -121,7 +130,7 @@ svg { transform: rotate(-90deg); }
 </div>
 
 <div id="stage2" class="screen hidden">
-  <h2 class="frame-heading">My wishes for our crazy friendship in 2026... Swipe them away! 😂</h2>
+  <h2 class="frame-heading">Wishes for our crazy friendship... <br>Swipe them away! 😂</h2>
   <div class="search-container">
     <img src="gift.webp" class="gift-img" id="mainGift" onclick="openGift()">
     <div class="wish" style="top: -10%; left: 10%;">🤣 Endless Laughter</div>
@@ -132,7 +141,7 @@ svg { transform: rotate(-90deg); }
 </div>
 
 <div id="stage3" class="screen hidden">
-  <h2 class="frame-heading">Our Favorite Moments, The Calm & The Crazy</h2>
+  <h2 class="frame-heading">Our Favorite Moments</h2>
   <div class="stack">
     <div id="pic3" class="img-card" style="transform: rotate(-8deg); z-index: 1; display: none;"><img src="pic3.jpeg"></div>
     <div id="pic2" class="img-card" style="transform: rotate(6deg); z-index: 2;"><img src="pic2.jpeg"></div>
@@ -147,10 +156,10 @@ svg { transform: rotate(-90deg); }
 <div id="final" class="screen">
   <div class="letter">
     <h1>HAPPY 2026, KAVS! 💜</h1>
-    <p>Every moment with you is a treasure, from our calm talks to our wildest adventures. This year might keep us apart physically, but our bond is stronger than any distance. thank you for being the most amazing friend I could ever ask for. You make every day brighter just by being you.</p>
+    <p>Every moment with you is a treasure, from our calm talks to our wildest adventures. This year might keep us apart physically, but our bond is stronger than any distance. Thank you for being the most amazing friend I could ever ask for. You make every day brighter just by being you.</p>
     <br>
-    <h1>Thinking of You Always! 🥺</h1>
-    <p style="font-weight: bold; font-size: 1.6rem; color: var(--lavender); margin-top: 30px;">Forever My Crazy Bestie ❤️</p>
+    <h1 style="font-size: 1.8rem;">Thinking of You Always! 🥺</h1>
+    <p style="font-weight: 700; font-size: 1.4rem; color: var(--lavender); margin-top: 30px;">Forever My Crazy Bestie ❤️</p>
   </div>
 </div>
 
